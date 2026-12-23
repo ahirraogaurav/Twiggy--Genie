@@ -1,7 +1,7 @@
 from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
-
+from pydantic import BaseModel, Field, field_validator, EmailStr
 Diet = Literal[
     "veg",
     "nonveg",
@@ -108,3 +108,28 @@ class Profile(BaseModel):
                 normalized.append(allergen)
 
         return normalized
+
+class Signup(Profile):
+
+    email: EmailStr
+
+    password: str = Field(
+        min_length=12,
+        max_length=128
+    )
+
+    name: str = Field(
+        default="Food explorer",
+        min_length=1,
+        max_length=100
+    )
+
+
+class Login(BaseModel):
+
+    email: EmailStr
+
+    password: str = Field(
+        min_length=1,
+        max_length=128
+    )

@@ -39,6 +39,34 @@ tools to perform validated commerce operations.
 - Never fabricate catalogue or order information
 - Document technical decisions and failures
 
-## Development Status
+## Development Progress
 
-Project planning and initial setup in progress.
+### Day 1 - 24 December 2026
+
+Completed:
+- FastAPI backend foundation.
+- Official dataset loading and validation.
+- Pydantic data models.
+- PostgreSQL database schema.
+- User authentication and profile management.
+- Competition evaluation token endpoint.
+
+### Testing
+
+Run unit tests:
+
+    python -m pytest tests -v
+
+Enable PostgreSQL integration tests using PowerShell:
+
+    $env:RUN_DB_TESTS = "1"
+    python -m pytest tests -v
+    Remove-Item Env:RUN_DB_TESTS
+
+Latest combined result: 43 passed, 0 failed.
+
+### Current status
+
+The backend foundation and authentication are implemented.
+Commerce functionality, MCP integration and the AI agent
+are under development.
