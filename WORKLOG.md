@@ -91,6 +91,31 @@ AI assistance:
 
 Known issue:
 - Starlette TestClient deprecation warning remains.
+### Data Models and Field Validation
+
+Implemented:
+- Pydantic Restaurant, Dish and Profile models.
+- Diet, city, price, rating and budget validation.
+- Allergen normalization.
+- Required allergen information.
+- Exclusion of untrusted restaurant descriptions.
+
+Failures encountered:
+- Incorrect lowercase field import from Pydantic.
+  Fixed the import to use Field.
+- Restaurant schema mismatch: open_hour vs open_hours.
+  Corrected the model to match the dataset.
+
+Verification:
+- 120 restaurants validated.
+- 3000 dishes validated.
+- 21 tests passed in 0.40 seconds.
+- No failed tests.
+- Existing TestClient deprecation warning remains.
+
+AI assistance:
+- Model design, validation concepts, test design
+  and debugging guidance.
 
 ### Status
 

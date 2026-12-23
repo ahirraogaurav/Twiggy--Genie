@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
+from pydantic import ValidationError
 
+from .models import Restaurant, Dish
 #locate the project directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -72,4 +74,28 @@ def load_catalog(data_dir:Path=DATA_DIR):
         )
 
     return restaurants ,dishes
+
+def load_validated_catalog(data_dir: Path = DATA_DIR):
+
+    restaurants, dishes = load_catalog(data_dir)
+
+    try:
+
+        validated_restaurants = {
+            record_id: Restaurant.model_validate(record)
+            for record_id, record in restaurants.items()
+        }
+
+        validated_dishes = {
+            record_id: Dish.model_validate(record)
+            for record_id, record in dishes.items()
+        }
+
+    except ValidationError as error:
+
+        raise CatalogError(
+            "Invalid catalogue field values"
+        ) from error
+
+    return validated_restaurants, validated_dishes
     
