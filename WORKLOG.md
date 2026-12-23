@@ -116,6 +116,32 @@ Verification:
 AI assistance:
 - Model design, validation concepts, test design
   and debugging guidance.
+### PostgreSQL Database
+
+Implemented:
+- Separate PostgreSQL database connection.
+- Environment-based database configuration.
+- Six database tables and supporting indexes.
+- Primary keys, foreign keys and check constraints.
+- Repeated initialization support.
+
+Failure scenarios tested:
+- Missing DATABASE_URL.
+- Simulated database connection failure.
+- Invalid cart user.
+- Invalid cart quantity.
+- Duplicate cart item.
+
+Verification:
+- Database connection successful.
+- All six tables created.
+- 28 tests passed in 13.89 seconds.
+- Test transactions rolled back.
+
+AI assistance:
+- Database architecture guidance.
+- SQL schema design.
+- Failure testing and implementation guidance.
 
 ### Status
 
