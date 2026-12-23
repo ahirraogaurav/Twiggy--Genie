@@ -60,6 +60,38 @@ user constraints or inventing results.
 - AI assistance: Concept explanations, implementation guidance
   and test design.
 
+### Dataset Loading and Validation
+
+Implemented:
+- JSON dataset loading.
+- Dictionary-based restaurant and dish indexing.
+- Duplicate ID detection.
+- Restaurant relationship validation.
+- Custom catalogue exceptions.
+
+Failures encountered:
+1. Used records instead of record inside isinstance().
+   Fixed the variable to validate individual records.
+2. Incorrect missing-file test and error messages.
+   Separated missing-file and empty-data tests.
+3. Used json.dump() instead of json.dumps().
+   Corrected JSON string conversion.
+4. Case-sensitive exception message mismatch.
+   Standardized the error messages.
+
+Testing progress:
+- First run: 5/8 passed.
+- Second run: 8/9 passed.
+- Final run: 9/9 passed in 0.34 seconds.
+
+AI assistance:
+- Concept explanations and implementation guidance.
+- Traceback analysis and debugging guidance.
+- Test design and review.
+
+Known issue:
+- Starlette TestClient deprecation warning remains.
+
 ### Status
 
 In progress.
